@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>TOK-TOK</title>
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+
+  <script src="script.js" defer></script>
+</head>
+<body>
+<div class="chat-app">
+  <div class="chat-header">
+    <div class="brand">
+      <div class="brand-icon"><i class="fas fa-comment-dots"></i></div>
+      <h1>TOK-TOK</h1>
+    </div>
+    <div class="user-badge" id="copy-id-btn">
+      <i class="fas fa-fingerprint"></i>
+      <span>Your ID:</span>
+      <span id="user-id">Loading...</span>
+      <i class="fas fa-copy" style="font-size: 0.7rem;"></i>
+    </div>
+  </div>
+
+  <div class="receiver-panel">
+    <div class="receiver-label"><i class="fas fa-user-lock"></i> Chat with</div>
+    <div class="receiver-input-group">
+      <input type="text" id="receiver-id" placeholder="Enter receiver's ID (from another user)" autocomplete="off">
+      <button id="set-receiver-btn"><i class="fas fa-link"></i> Connect</button>
+    </div>
+    <div id="active-receiver-badge" class="active-receiver">
+      <i class="fas fa-circle-notch"></i> No active conversation
+    </div>
+  </div>
+
+  <div class="chat-messages-container" id="messages">
+    <div class="empty-state">
+      <i class="fas fa-comment-slash" style="font-size: 2.5rem; opacity: 0.5; margin-bottom: 12px; display: block;"></i>
+      <span>👋 Set a receiver ID to start messaging</span>
+    </div>
+  </div>
+
+  <div class="message-input-area">
+    <div class="input-wrapper">
+      <input type="text" id="message-input" placeholder="Type your message..." autocomplete="off">
+    </div>
+    <button id="send-btn" class="send-action-btn"><i class="fas fa-paper-plane"></i> Send</button>
+  </div>
+  <div class="status-bar">
+    <i class="fas fa-shield-alt"></i> End-to-end encrypted style · Messages are private between you and receiver only
+    <span id="connection-status" style="margin-left: auto; font-size: 0.7rem;"></span>
+  </div>
+</div>
+
+
+</body>
+</html>
